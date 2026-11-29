@@ -2,7 +2,7 @@
 
 My personal website, as Jecisc, a red dragon from the north of France. It is live at https://jecisc.fr.
 
-It is a single page with sections (Character, Links, Art, Stickers, My art), a 404 page, a theme toggle, and a few easter eggs.
+It is a single page with sections (Character, Links, Art, Stickers, My art, Humansona), a 404 page, a theme toggle, and a few easter eggs.
 
 ## Technology
 
@@ -48,13 +48,12 @@ src/
     SiteHeader.astro           The header with the navigation and the theme toggle
     Gallery.astro              A grid of artworks with credits, the 18+ blur and the zoom
     Spotlight.astro            The big featured artwork at the top of the Art section
-    Carousel.astro             One carousel of my own art, with arrows, a counter and the zoom
+    Carousel.astro             One carousel of my own art or of my photos, with arrows, a counter and the zoom
     ArtistName.astro           An artist name, linked when artists.json has a link
     SocialIcon.astro           The logos of the social networks
     Hoard.astro                The pile of gold at the bottom of the window (generated, see below)
   styles/global.css            All the styles
 astro.config.mjs               Astro settings (the address of the site)
-PLAN.md                        Old planning notes from the start of the project
 ```
 
 `src/assets/` is in `.gitignore` on purpose. It holds the original files: they are large, and some show other people's characters that must never be published. Only the web copies in `src/art/` are committed. Never copy anything from `src/assets/Sky/` into `src/art/` or `public/`.
@@ -98,9 +97,10 @@ A new network also needs its logo and colour in `src/components/SocialIcon.astro
    }
    ```
 
-   - `section` is where the piece goes: `art` for the art others made of me, `stickers`, or one of the carousels of my own art: `embroidery`, `pencil`, `miniatures` or `other`.
+   - `section` is where the piece goes: `art` for the art others made of me, `stickers`, one of the carousels of my own art: `embroidery`, `pencil`, `miniatures` or `other`, or `irl` for the photos of me in the Humansona section.
    - `gate` is `none`, or a reason to blur the image until the visitor clicks: `explicit` shows "Peek (18+)", and `arachnid` shows "Spider ahead · Show". New reasons and their labels go in `gateLabels` in `src/data/artworks.ts`. The blur is only a curtain: the file can still be opened by its address.
    - `title` (optional) is the caption of a piece of my own art, like "Seahorse". The art others made of me shows its artist instead.
+   - `alt` (optional) describes a piece for screen readers when it has no `title`, like the photos of the Humansona section.
    - `"featured": true` puts the piece in the big spotlight of the Art section. Only one piece should have it.
 
 4. If the artist is new, add their link to `src/data/artists.json`. The name must be written exactly as in `art.json`.
