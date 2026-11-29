@@ -49,6 +49,8 @@ const previewUrl = new URL(preview.file, Astro.site);
 			try {
 				if (localStorage.getItem('site-theme') === 'light') {
 					document.documentElement.dataset.theme = 'light';
+					/* The bar of the browser on phones takes the background colour of the light theme, --bg in global.css */
+					document.querySelector('meta[name="theme-color"]').content = '#f0e2d5';
 				}
 				if (localStorage.getItem('site-hoard') === 'hidden') {
 					document.documentElement.dataset.hoard = 'hidden';
@@ -174,6 +176,13 @@ const previewUrl = new URL(preview.file, Astro.site);
 				themeToggleLabel.textContent = isDark ? 'Back to daylight' : 'Hot chocolate time';
 				themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
 			};
+			/* The bar of the browser on phones takes the background colour of the current theme */
+			const browserBarColour = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+			const syncBrowserBar = () => {
+				if (browserBarColour) {
+					browserBarColour.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+				}
+			};
 
 			themeToggle?.addEventListener('click', () => {
 				const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -182,6 +191,7 @@ const previewUrl = new URL(preview.file, Astro.site);
 					localStorage.setItem('site-theme', nextTheme);
 				} catch (error) {}
 				syncThemeToggle();
+				syncBrowserBar();
 			});
 			syncThemeToggle();
 

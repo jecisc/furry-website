@@ -105,6 +105,8 @@ const year = new Date().getFullYear();
 									image.width = choice.width;
 									image.height = choice.height;
 									image.alt = choice.alt;
+									/* The portrait is the biggest image at the top, so the browser loads it before the others */
+									image.fetchPriority = 'high';
 									image.sizes = figure.dataset.heroSizes;
 									image.srcset = choice.srcset;
 									image.src = choice.src;
