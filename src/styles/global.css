@@ -1558,6 +1558,23 @@ button:focus-visible,
 	color: var(--pink-soft);
 }
 
+.secrets-reset {
+	margin-top: 0.6rem;
+	padding: 0.2rem 0.65rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.75rem;
+	cursor: pointer;
+}
+
+.secrets-reset:hover {
+	border-color: var(--pink);
+	color: var(--ink);
+}
+
 :root[data-hoard='hidden'] .hoard {
 	transform: translate(-50%, 100%);
 	opacity: 0;

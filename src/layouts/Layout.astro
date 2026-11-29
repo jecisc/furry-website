@@ -136,8 +136,26 @@ const previewUrl = new URL(preview.file, Astro.site);
 						return item;
 					}),
 				);
+				/* Nothing to forget until a secret is found */
+				const resetButton = secretsPanel.querySelector<HTMLButtonElement>('[data-secrets-reset]');
+				if (resetButton) {
+					resetButton.hidden = foundSecrets.size === 0;
+				}
 				secretsPanel.hidden = false;
 			};
+
+			/* Starts the hunt again, after a confirmation since it cannot be undone */
+			secretsPanel?.querySelector('[data-secrets-reset]')?.addEventListener('click', () => {
+				if (!window.confirm('Forget all the secrets you found? I will pretend we never met.')) {
+					return;
+				}
+				foundSecrets.clear();
+				try {
+					localStorage.removeItem(secretsStorageKey);
+				} catch (error) {}
+				renderSecrets();
+				showToast('Secrets forgotten. Happy hunting!', 3000);
+			});
 
 			/* Remembers the secret and returns the toast line announcing it, or an empty string when it was already found */
 			const findSecret = (id: SecretId) => {
