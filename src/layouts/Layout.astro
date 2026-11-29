@@ -25,6 +25,11 @@ const previewUrl = new URL(preview.file, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#12090f" />
+		{/*
+			Keeps the site out of search engines, and its images out of image search. Link previews in chat apps still work, since they do not read this tag.
+			Do not add a robots.txt that blocks crawlers: they would then never see this tag, and could still list the address without its content.
+		*/}
+		<meta name="robots" content="noindex, nofollow, noimageindex" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={content.name} />
 		<meta property="og:url" content={pageUrl} />
