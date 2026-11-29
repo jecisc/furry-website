@@ -93,14 +93,15 @@ const previewUrl = new URL(preview.file, Astro.site);
 			/*
 			 * Secrets: each easter egg found is remembered in this browser, and the footer counts them.
 			 * A new easter egg only needs a line in this list and a call to findSecret or announceSecret where it happens.
+			 * "found" is shown once the secret is found, and "hint" before, to help without giving it away.
 			 */
 			const secrets = {
-				hoard: 'Added a piece to my hoard',
-				nap: 'Watched me fall asleep',
-				caught: 'Caught me peeking',
-				pet: 'Petted me',
-				console: 'Fed me from the console',
-				lost: 'Found my lost page',
+				hoard: { found: 'Added a piece to my hoard', hint: 'My hoard could always use one more piece' },
+				nap: { found: 'Watched me fall asleep', hint: 'I get sleepy when nothing happens for a while' },
+				caught: { found: 'Caught me peeking', hint: 'Sometimes I peek from behind my hoard. Be quick' },
+				pet: { found: 'Petted me', hint: 'Even a sarcastic dragon likes affection' },
+				console: { found: 'Fed me from the console', hint: 'Developers may find a snack for me in their tools' },
+				lost: { found: 'Found my lost page', hint: 'Some pages get lost, but I have them in my hoard' },
 			};
 			type SecretId = keyof typeof secrets;
 			const secretIds = Object.keys(secrets) as SecretId[];
@@ -131,7 +132,7 @@ const previewUrl = new URL(preview.file, Astro.site);
 						const item = document.createElement('li');
 						const isFound = foundSecrets.has(id);
 						item.classList.toggle('is-found', isFound);
-						item.textContent = isFound ? secrets[id] : '???';
+						item.textContent = isFound ? secrets[id].found : secrets[id].hint;
 						return item;
 					}),
 				);
@@ -149,7 +150,7 @@ const previewUrl = new URL(preview.file, Astro.site);
 				} catch (error) {}
 				renderSecrets();
 				const progress = foundSecrets.size === secretIds.length ? "That's all of them!" : `${foundSecrets.size}/${secretIds.length}`;
-				return `<span class="toast-secret">Secret found: ${secrets[id]} · ${progress}</span>`;
+				return `<span class="toast-secret">Secret found: ${secrets[id].found} · ${progress}</span>`;
 			};
 
 			const announceSecret = (id: SecretId) => {

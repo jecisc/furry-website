@@ -1525,7 +1525,7 @@ button:focus-visible,
 	margin-top: 0.3rem;
 }
 
-/* Secrets found, in the footer: the ones not found yet stay "???" */
+/* Secrets found, in the footer: the ones not found yet show a hint, in the muted colour */
 .secrets summary {
 	cursor: pointer;
 }
@@ -1546,6 +1546,16 @@ button:focus-visible,
 .secrets-list .is-found::before {
 	content: '✓ ';
 	color: var(--eye);
+}
+
+.secrets-list li:not(.is-found) {
+	font-style: italic;
+}
+
+.secrets-list li:not(.is-found)::before {
+	content: '? ';
+	font-style: normal;
+	color: var(--pink-soft);
 }
 
 :root[data-hoard='hidden'] .hoard {

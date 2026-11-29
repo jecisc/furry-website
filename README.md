@@ -133,7 +133,7 @@ All their code is in the script of `src/layouts/Layout.astro`, each part with a 
 - **Petting:** clicks on the portrait send hearts. After 3, 8 and 14 clicks in a row, a sticker reacts. The stickers and captions are `petReactions` in `src/pages/index.astro`.
 - **The console:** the developer tools show a hello and the `feedJecisc()` command, which drops chocolates.
 - **BMO** dances on the first brick line.
-- **Secrets:** the footer counts the easter eggs found. The list is `secrets` in `Layout.astro`. To count a new easter egg, add a line there and call `announceSecret('its-id')` where it happens. The progress is saved in the visitor's browser (`localStorage`).
+- **Secrets:** the footer counts the easter eggs found. The list is `secrets` in `Layout.astro`. To count a new easter egg, add a line there, with the text shown once found and a hint shown before, and call `announceSecret('its-id')` where it happens. The progress is saved in the visitor's browser (`localStorage`).
 
 "Hide decorations" at the bottom right hides the hoard, the peeker and BMO, for visitors who find them distracting. Visitors who ask their system for less motion get fewer animations.
 
