@@ -28,6 +28,8 @@
 	/* Width of the content on large screens */
 	--page-width: 94rem;
 	--heading-gradient: linear-gradient(100deg, var(--pink) 0%, var(--red) 55%, var(--belly) 100%);
+	/* Behind the white text of the main buttons. It starts on a deeper pink than --pink, so the white text keeps at least 4.5:1. */
+	--button-gradient: linear-gradient(135deg, #d62f7f, var(--red));
 	--scale-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45'%3E%3Cpath d='M13 0 L26 7.5 L26 22.5 L13 30 L0 22.5 L0 7.5 Z M13 30 V45' fill='none' stroke='%23ffffff' stroke-opacity='0.06'/%3E%3C/svg%3E");
 	--serif: Georgia, 'Times New Roman', serif;
 	--sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -58,6 +60,7 @@
 	--shadow: rgb(45 15 28 / 0.3);
 	--card-shadow: 0 1px 2px rgb(45 15 28 / 0.1), 0 10px 24px -14px rgb(45 15 28 / 0.35);
 	--brick-opacity: 1;
+	--button-gradient: linear-gradient(135deg, var(--pink), var(--red));
 	--scale-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45'%3E%3Cpath d='M13 0 L26 7.5 L26 22.5 L13 30 L0 22.5 L0 7.5 Z M13 30 V45' fill='none' stroke='%23000000' stroke-opacity='0.07'/%3E%3C/svg%3E");
 	color-scheme: light;
 }
@@ -120,7 +123,8 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+[tabindex]:focus-visible {
 	outline: 2px solid var(--eye);
 	outline-offset: 3px;
 }
@@ -263,12 +267,20 @@ button:focus-visible {
 		padding-right: 0.3rem;
 	}
 
+	/* The links fit on one row on most phones, and wrap to a second row on the narrowest ones instead of being cut off */
 	.site-nav {
 		order: 1;
 		width: 100%;
+		flex-wrap: wrap;
 		justify-content: space-between;
+		gap: 0 0.5rem;
 		margin-left: 0;
 		padding-bottom: 0.4rem;
+	}
+
+	.site-nav a {
+		font-size: 0.85rem;
+		white-space: nowrap;
 	}
 }
 
@@ -294,7 +306,7 @@ button:focus-visible {
 
 .button--primary {
 	border-color: transparent;
-	background: linear-gradient(135deg, var(--pink), var(--red));
+	background: var(--button-gradient);
 	color: #fff;
 	box-shadow: 0 10px 30px -10px var(--pink);
 }
@@ -747,7 +759,7 @@ button:focus-visible {
 	padding: 0.5rem 1rem;
 	border: 0;
 	border-radius: 999px;
-	background: linear-gradient(135deg, var(--pink), var(--red));
+	background: var(--button-gradient);
 	color: #fff;
 	font: inherit;
 	font-size: 0.9rem;
