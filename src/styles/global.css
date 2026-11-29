@@ -1602,6 +1602,8 @@ button:focus-visible,
 
 .lost img {
 	width: min(18rem, 70vw);
+	/* Without it, the height written on the image (1200) stays and the sticker is stretched */
+	height: auto;
 	filter: drop-shadow(0 0 24px var(--glow));
 }
 
