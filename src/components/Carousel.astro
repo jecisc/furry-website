@@ -7,16 +7,21 @@ interface Props {
 	title: string;
 	/** The pieces in their order: the first one is the main picture, shown first */
 	pieces: Artwork[];
+	/** False for photos of me, so their description does not say I made them */
+	madeByMe?: boolean;
+	/** False to hide the "1 / 5" next to the title */
+	showCount?: boolean;
 }
 
-const { title, pieces } = Astro.props;
+const { title, pieces, madeByMe = true, showCount = true } = Astro.props;
+const credit = madeByMe ? ', by me' : '';
 ---
 
 {/* The arrows, the focus, the progress and the zoom are handled by the script in Layout.astro. Without JavaScript, the track still scrolls by hand. */}
 <div class="carousel" data-carousel data-zoom-group>
 	<div class="carousel-head">
 		<h3>{title}</h3>
-		<span class="carousel-count" aria-live="polite"><span data-carousel-current>1</span> / {pieces.length}</span>
+		{showCount && <span class="carousel-count" aria-live="polite"><span data-carousel-current>1</span> / {pieces.length}</span>}
 	</div>
 	<div class="carousel-stage">
 		<ul class="carousel-track" aria-label={title} tabindex="0">
@@ -24,7 +29,8 @@ const { title, pieces } = Astro.props;
 				pieces.map((piece, index) => {
 					const gateLabel = gateLabelOf(piece);
 					const caption = 'title' in piece ? piece.title : undefined;
-					const alt = caption ? `${title}: ${caption}, by me` : `${title} by me`;
+					/* A piece without a caption can still describe itself to screen readers with "alt" in art.json */
+						const alt = 'alt' in piece ? piece.alt : caption ? `${title}: ${caption}${credit}` : `${title}${credit}`;
 					return (
 						<li class:list={['carousel-slide', index === 0 && 'is-current']} style={`--ratio: ${(piece.image.width / piece.image.height).toFixed(4)}`}>
 							<figure class:list={['carousel-figure', gateLabel && 'is-blurred']} data-piece-id={piece.id}>

@@ -552,5 +552,45 @@
 		"section": "other",
 		"gate": "none",
 		"title": "Marshall Lee in Adventure Time, the model for my replica"
+	},
+	{
+		"id": "irl-img-2001",
+		"file": "irl-img-2001.webp",
+		"artist": "Jecisc",
+		"section": "irl",
+		"gate": "none",
+		"alt": "Me sitting on the floor with my two cats, taking a mirror selfie"
+	},
+	{
+		"id": "irl-img-9833",
+		"file": "irl-img-9833.webp",
+		"artist": "Jecisc",
+		"section": "irl",
+		"gate": "none",
+		"alt": "Me in a red dragon onesie, surrounded by smoke"
+	},
+	{
+		"id": "irl-img-6195",
+		"file": "irl-img-6195.webp",
+		"artist": "Jecisc",
+		"section": "irl",
+		"gate": "none",
+		"alt": "Selfie of me in an orange beanie, in front of my bookshelves"
+	},
+	{
+		"id": "irl-img-1693",
+		"file": "irl-img-1693.webp",
+		"artist": "Jecisc",
+		"section": "irl",
+		"gate": "none",
+		"alt": "Me cuddling my black and white cat"
+	},
+	{
+		"id": "irl-img-7897",
+		"file": "irl-img-7897.webp",
+		"artist": "Jecisc",
+		"section": "irl",
+		"gate": "none",
+		"alt": "Mirror selfie of me with my BMO phone case"
 	}
 ]
