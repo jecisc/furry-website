@@ -57,7 +57,7 @@ src/
 astro.config.mjs               Astro settings (the address of the site)
 ```
 
-`src/assets/` is in `.gitignore` on purpose. It holds the original files: they are large, and some show other people's characters that must never be published. Only the web copies in `src/art/` are committed. Never copy anything from `src/assets/Sky/` into `src/art/` or `public/`.
+`src/assets/` is in `.gitignore` on purpose. It holds the original files: they are large, and some show other people's characters that must never be published. Only the web copies in `src/art/` are committed. `src/assets/Sky/` holds Sky, another person's character: only its reference sheet is published, in the Other carousel. Ask before publishing anything else from it.
 
 ## Common updates
 
