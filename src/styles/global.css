@@ -1208,6 +1208,44 @@ button:focus-visible,
 	gap: 0.5rem 1.5rem;
 }
 
+.site-footer a {
+	color: inherit;
+}
+
+/* Legal notice and privacy page: plain reading text */
+.legal {
+	max-width: 46rem;
+	padding-block: 3rem 5rem;
+}
+
+.legal h1 {
+	margin: 0 0 1rem;
+	font-family: var(--serif);
+	font-size: clamp(2rem, 6vw, 3rem);
+	line-height: 1.1;
+}
+
+.legal h2 {
+	margin: 2.25rem 0 0.5rem;
+	font-family: var(--serif);
+	font-size: 1.35rem;
+}
+
+.legal p,
+.legal li {
+	color: var(--muted);
+	line-height: 1.65;
+}
+
+.legal .legal-summary {
+	color: var(--ink);
+	font-size: 1.05rem;
+}
+
+.legal a:not(.button) {
+	color: var(--pink-soft);
+}
+
 /* Zoom dialog */
 .zoom-dialog {
 	width: auto;

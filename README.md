@@ -43,6 +43,7 @@ src/
   pages/
     index.astro                The home page, with all its sections
     404.astro                  The page shown for unknown addresses
+    legal.astro                Legal notice (mentions légales) and privacy, linked from the footer. Update it if the site starts collecting anything
   layouts/Layout.astro         The HTML around every page, and all the scripts of the site
   components/
     SiteHeader.astro           The header with the navigation and the theme toggle
