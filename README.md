@@ -133,7 +133,7 @@ All their code is in the script of `src/layouts/Layout.astro`, each part with a 
 - **The peeker:** the brick sticker peeks from behind the hoard now and then. It runs away from the cursor, drops coins, and leaves after 15 seconds. If caught, it replaces the portrait until the page is reloaded.
 - **Petting:** clicks on the portrait send hearts. After 3, 8 and 14 clicks in a row, a sticker reacts. The stickers and captions are `petReactions` in `src/pages/index.astro`.
 - **The console:** the developer tools show a hello and the `feedJecisc()` command, which drops chocolates.
-- **BMO** dances on the first brick line.
+- **BMO** dances on the first brick line. The quote under it is `bmoQuote` in `src/data/content.json`.
 - **Secrets:** the footer counts the easter eggs found. The list is `secrets` in `Layout.astro`. To count a new easter egg, add a line there, with the text shown once found and a hint shown before, and call `announceSecret('its-id')` where it happens. The progress is saved in the visitor's browser (`localStorage`). The "Forget my secrets" button under the list clears it, after a confirmation.
 
 "Hide decorations" at the bottom right hides the hoard, the peeker and BMO, for visitors who find them distracting. Visitors who ask their system for less motion get fewer animations.

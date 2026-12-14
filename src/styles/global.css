@@ -546,6 +546,35 @@ button:focus-visible,
 	user-select: none;
 }
 
+/* What BMO sings, right under its brick line */
+.ledge-quote {
+	margin: 1.5rem auto 0;
+	padding-inline: 1rem;
+	text-align: center;
+}
+
+.ledge-quote blockquote {
+	margin: 0;
+	font-family: var(--serif);
+	font-size: 1.15rem;
+	font-style: italic;
+	quotes: '“' '”';
+}
+
+.ledge-quote blockquote::before {
+	content: open-quote;
+}
+
+.ledge-quote blockquote::after {
+	content: close-quote;
+}
+
+.ledge-quote figcaption {
+	margin-top: 0.25rem;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
 /* Sections */
 .section {
 	padding-block: clamp(3rem, 7vw, 5rem);
